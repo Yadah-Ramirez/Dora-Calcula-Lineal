@@ -1,0 +1,320 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Inter, system-ui, sans-serif;
+  background: #0c1726;
+  color: #f8fafc;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  background: #2563eb;
+  border: none;
+  border-radius: 0.75rem;
+  color: white;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+textarea,
+input {
+  width: 100%;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  padding: 0.85rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  resize: vertical;
+}
+
+textarea {
+  min-height: 90px;
+}
+
+.page-shell {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.hero p {
+  margin: 0.5rem 0 0;
+  max-width: 680px;
+  color: #cbd5e1;
+}
+
+.module-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.module-tabs button {
+  padding: 0.75rem 1rem;
+}
+
+.module-tabs button.active {
+  background: #14b8a6;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 980px) {
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid #1e293b;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.button-row.wrap {
+  justify-content: flex-start;
+}
+
+.wide-button {
+  width: 100%;
+}
+
+.history-panel .history-list {
+  display: grid;
+  gap: 0.75rem;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.result-box,
+.matrix-code {
+  background: #020617;
+  border-radius: 1rem;
+  border: 1px solid #334155;
+  padding: 1rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  min-height: 120px;
+}
+
+.error-message {
+  background: #7f1d1d;
+  border: 1px solid #f87171;
+  border-radius: 0.75rem;
+  color: #ffe4e6;
+  padding: 1rem;
+}
+
+.step-card {
+  background: rgba(30, 41, 59, 0.9);
+  border-radius: 1rem;
+  border: 1px solid #334155;
+  padding: 1rem;
+}
+
+.step-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.size-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.size-controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.size-controls input {
+  width: 60px;
+}
+
+/* Matrix Display Styles */
+.matrix-display {
+  margin: 1rem 0;
+}
+
+.matrix-table {
+  border-collapse: collapse;
+  margin: 0 auto;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.matrix-cell {
+  padding: 0.75rem 1rem;
+  text-align: center;
+  border: 1px solid #475569;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.matrix-cell.variable {
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.matrix-cell.constant {
+  background: rgba(20, 184, 166, 0.1);
+  font-weight: bold;
+}
+
+.matrix-cell.changed {
+  background: rgba(245, 158, 11, 0.3);
+  animation: highlight 1s ease-in-out;
+}
+
+@keyframes highlight {
+  0% { background: rgba(245, 158, 11, 0.3); }
+  50% { background: rgba(245, 158, 11, 0.6); }
+  100% { background: rgba(245, 158, 11, 0.3); }
+}
+
+.matrix-labels {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.variable-label,
+.constant-label {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background: rgba(51, 65, 85, 0.5);
+  border-radius: 0.25rem;
+}
+
+.equals {
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+/* Step Card Fade Animation */
+.step-card {
+  background: rgba(30, 41, 59, 0.9);
+  border-radius: 1rem;
+  border: 1px solid #334155;
+  padding: 1rem;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.step-card.fading {
+  opacity: 0.7;
+  transform: scale(0.98);
+}
+
+.matrix-input,
+.vector-input {
+  margin-bottom: 1rem;
+}
+
+.matrix-input label,
+.vector-input label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.matrix-grid {
+  display: inline-block;
+  border: 1px solid #334155;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.matrix-row {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.matrix-cell {
+  width: 50px;
+  text-align: center;
+}
+
+.vector-row {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.vector-cell {
+  width: 50px;
+  text-align: center;
+}
